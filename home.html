@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JOHN CITY – Appliance & Fridge Repairs</title>
+  <meta name="description" content="John City: The Best Technicians. Expert fridge, washing machine, microwave, cooker & TV repairs. Fast response and affordable rates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand-blue:#0b5ed7;   /* primary */
+      --brand-red:#e63946;    /* accents */
+      --brand-dark:#0a0e1a;   
+      --brand-light:#f6f8ff; 
+      --text:#1b1f2a;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;color:var(--text);background:#ffffff}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px,92vw);margin-inline:auto}
+
+    /* ====== Topbar / Nav ====== */
+    .topbar{background:var(--brand-dark);color:#fff}
+    .topbar-inner{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand-logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--brand-blue),#1536d3);display:grid;place-items:center;color:#fff;font-weight:800}
+    .brand-title{font-weight:800;letter-spacing:0.5px}
+    .nav{display:flex;gap:20px}
+    .nav a{opacity:.9}
+    .nav a:hover{opacity:1}
+
+    .cta-bar{display:flex;gap:10px}
+    .btn{display:inline-block;padding:12px 18px;border-radius:999px;font-weight:700;border:2px solid transparent;transition:.2s ease;white-space:nowrap}
+    .btn-primary{background:var(--brand-red);color:#fff}
+    .btn-primary:hover{filter:brightness(.95)}
+    .btn-outline{border-color:#fff;color:#fff}
+    .btn-outline:hover{background:#ffffff10}
+
+    /* ====== Hero ====== */
+    .hero{position:relative;isolation:isolate;background:
+      radial-gradient(1200px 400px at 80% -40%, #ffb70320, transparent 60%),
+      radial-gradient(1200px 400px at -10% 120%, #90caf920, transparent 60%),
+      linear-gradient(180deg,#0b5ed7 0%,#1536d3 45%,#0a0e1a 100%);
+      color:#fff}
+    .hero .container{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:70px 0}
+    .hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;font-weight:800}
+    .hero p.lead{margin:0 0 20px;opacity:.9;font-size:clamp(14px,2.5vw,18px)}
+    .hero-card{background:#ffffff10;border:1px solid #ffffff30;backdrop-filter:blur(6px);padding:18px;border-radius:18px}
+    .badge{display:inline-block;background:#fff;color:var(--brand-blue);font-weight:800;padding:6px 10px;border-radius:999px;margin-bottom:10px}
+    .hero-list{display:grid;gap:10px;margin:14px 0}
+    .hero-list li{display:flex;align-items:flex-start;gap:10px}
+    .hero-list .tick{font-size:20px}
+    .hero-art{aspect-ratio:4/3;border-radius:22px;border:2px dashed #aac6ff;background:linear-gradient(135deg,#e6f0ff,#f9fbff);display:grid;place-items:center;color:#2b3a67;font-weight:800}
+
+    /* ====== Sections ====== */
+    section{padding:70px 0}
+    .section-title{font-size:clamp(22px,4vw,32px);margin:0 0 24px;font-weight:800;text-align:center}
+    .muted{color:#5b6475}
+
+    /* Services grid */
+    .grid{display:grid;gap:18px}
+    @media(min-width:700px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}}
+    .card{border:1px solid #e8ecf6;border-radius:18px;padding:18px;background:#fff;box-shadow:0 6px 18px rgba(10,14,26,.04)}
+    .card h3{margin:10px 0 6px;font-size:18px}
+    .card p{margin:0;color:#5b6475;font-size:14px}
+    .icon{font-size:38px}
+
+    /* How it works */
+    .steps{counter-reset:step}
+    .step{display:flex;gap:14px;align-items:flex-start}
+    .step:before{counter-increment:step;content:counter(step);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand-blue);color:#fff;font-weight:800}
+
+    /* Testimonials */
+    .testimonial{background:var(--brand-light);border:1px solid #e7ebff}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #dbe1f3;font:inherit}
+    textarea{min-height:120px}
+    label{font-weight:600;font-size:14px}
+
+    .split{display:grid;gap:22px}
+    @media(min-width:920px){.split{grid-template-columns:1fr 1fr}}
+
+    /* Sticky action buttons */
+    .fab{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:50}
+    .fab a{box-shadow:0 10px 24px rgba(0,0,0,.18)}
+
+    /* Footer */
+    footer{background:#0a0e1a;color:#b8c2e0;padding:26px 0}
+    footer .row{display:grid;gap:14px}
+    @media(min-width:700px){footer .row{grid-template-columns:1.5fr 1fr 1fr}}
+    footer a{color:#dfe6ff}
+
+    /* Utility */
+    .center{text-align:center}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef3ff;border:1px solid #e1e7ff;color:#2b3a67;font-weight:700}
+  </style>
+</head>
+<body>
+  <!-- ====== Top bar / navigation ====== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">JC</div>
+        <div>
+          <div class="brand-title">JOHN CITY</div>
+          <small>The Best Technicians</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="cta-bar">
+        <!-- Replace the phone with your real number (E.164 format for best results) -->
+        <a class="btn btn-outline" href="tel:+254728788764">Call: +254 728788764</a>
+        <!-- Replace 254700000000 with your WhatsApp number (no + or spaces) -->
+        <a class="btn btn-primary" target="_blank" href="https://wa.me/254728788764?text=Hi%20John%20City%2C%20I%20need%20appliance%20repair%20help.%20">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="badge">Same‑day service</span>
+        <h1>Fast, Guaranteed <span style="color:#ffd166">Fridge</span> & Appliance Repairs</h1>
+        <p class="lead">We fix fridges, freezers, washing machines, microwaves, cookers, TVs and more. Certified technicians • Genuine parts • 30‑day workmanship warranty.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn btn-primary" href="#contact">Book a Technician</a>
+          <a class="btn btn-outline" href="#services">View Services</a>
+        </div>
+        <ul class="hero-list">
+          <li><span class="tick">✅</span> On‑site diagnosis & repair in hours</li>
+          <li><span class="tick">✅</span> Transparent pricing — no hidden charges</li>
+          <li><span class="tick">✅</span> We cover homes, hotels, shops & offices</li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <div class="hero-art">FRIDGE • WASHER • MICROWAVE • COOKER</div>
+        <p class="muted" style="margin-top:10px">Tip: Keep your fridge at 3–4°C and freezer at −18°C to reduce compressor strain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Services ====== -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Repair Services</h2>
+      <p class="center muted" style="margin-bottom:22px">If it cools, spins, heats or cooks — we fix it.</p>
+      <div class="grid grid-4">
+        <div class="card center"><div class="icon">🧊</div><h3>Fridge / Freezer</h3><p>No cooling, icing, gas leaks, thermostats, compressors.</p></div>
+        <div class="card center"><div class="icon">🌀</div><h3>Washing Machine</h3><p>Not spinning/draining, noisy drum, door/board faults.</p></div>
+        <div class="card center"><div class="icon">🍽️</div><h3>Microwave & Ovens</h3><p>No heat, sparks, turntable & keypad problems.</p></div>
+        <div class="card center"><div class="icon">🍳</div><h3>Cookers & Hobs</h3><p>Burners, igniters, thermostats, oven not heating.</p></div>
+        <div class="card center"><div class="icon">📺</div><h3>TV & Remotes</h3><p>No display, sound issues, backlight & remote pairing.</p></div>
+        <div class="card center"><div class="icon">🧯</div><h3>Preventive Service</h3><p>General service, gas refilling, deep cleaning.</p></div>
+        <div class="card center"><div class="icon">🏨</div><h3>Commercial</h3><p>Cold rooms, display fridges, laundries, restaurants.</p></div>
+        <div class="card center"><div class="icon">🔧</div><h3>Genuine Parts</h3><p>We use quality parts with service warranty.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Why choose us ====== -->
+  <section id="why" style="background:var(--brand-light)">
+    <div class="container">
+      <h2 class="section-title">Why Choose JOHN CITY?</h2>
+      <div class="grid grid-3">
+        <div class="card"><h3>Certified Technicians</h3><p>Experienced experts with neat workmanship and customer‑first service.</p></div>
+        <div class="card"><h3>Quick Turnaround</h3><p>Same‑day or next‑day visits. Most repairs completed on the first visit.</p></div>
+        <div class="card"><h3>Transparent Pricing</h3><p>Free quote after diagnosis. No surprises, you approve before we proceed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== How it works ====== -->
+  <section id="how">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <div class="grid grid-3 steps">
+        <div class="card step"><div><h3>Contact Us</h3><p>Call or WhatsApp details of the fault, brand & location.</p></div></div>
+        <div class="card step"><div><h3>Diagnosis & Quote</h3><p>We inspect, explain the issue and give a clear quote.</p></div></div>
+        <div class="card step"><div><h3>Repair & Warranty</h3><p>We fix and test. You get a 30‑day workmanship warranty.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Testimonials ====== -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Happy Customers</h2>
+      <div class="grid grid-3">
+        <div class="card testimonial"><p>“Our fridge stopped cooling on a weekend. John City arrived same day and fixed it in an hour. Professional and fair price.”</p><p><strong>— JosePeter, Parklands</strong></p></div>
+        <div class="card testimonial"><p>“They serviced our laundry machines at the hotel. Fast turnaround and they cleaned up after.”</p><p><strong>— Hannah, Hotel Manager</strong></p></div>
+        <div class="card testimonial"><p>“Clear explanation and honest quote. Highly recommend.”</p><p><strong>— Peter, Westlands</strong></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contact / Booking ====== -->
+  <section id="contact" style="background:var(--brand-light)">
+    <div class="container split">
+      <div>
+        <h2 class="section-title" style="text-align:left">Book a Technician</h2>
+        <!-- NOTE: The form below uses mailto so you receive details in your email app. Replace the email. For WhatsApp‑only booking, use the big buttons instead. -->
+        <form action="nginaharriet0@gmail.com" method="post" enctype="text/plain">
+          <div>
+            <label for="name">Full Name</label>
+            <input id="name" name="Name" required />
+          </div>
+          <div>
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="Phone" type="tel" required />
+          </div>
+          <div>
+            <label for="appliance">Appliance</label>
+            <select id="appliance" name="Appliance">
+              <option>Fridge / Freezer</option>
+              <option>Washing Machine</option>
+              <option>Microwave / Oven</option>
+              <option>Cooker / Hob</option>
+              <option>TV</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="issue">Describe the problem</label>
+            <textarea id="issue" name="Issue"></textarea>
+          </div>
+          <div>
+            <label for="location">Your Location (Estate/Area)</label>
+            <input id="location" name="Location" />
+          </div>
+          <button class="btn btn-primary" type="submit">Send Booking Email</button>
+          <p class="muted">Prefer chat? Click WhatsApp below and paste the details.</p>
+        </form>
+      </div>
+      <div>
+        <h2 class="section-title" style="text-align:left">Find Us</h2>
+        <div class="card" style="overflow:hidden;padding:0">
+          <!-- Replace the src with your exact Google Maps embed URL if you have a shop location. -->
+          <iframe title="Map" src="https://www.google.com/maps?q=Nairobi%20CBD&output=embed" width="100%" height="320" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <p><strong>Hours:</strong> Mon–Sat 8:00–8:00, Sun on request</p>
+          <p><strong>Phone:</strong> <a href="tel:+254728788764">+254 728788764</a></p>
+          <p><strong>WhatsApp:</strong> <a target="_blank" href="https://wa.me/254728788764">wa.me/254728788764</a></p>
+          <p><strong>Email:</strong> <a href="nginaharriet0@gmail.com">bookings@johncity.co.ke</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="container row">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="brand-logo">JC</div><strong>JOHN CITY</strong></div>
+        <p>Expert fridge & appliance repairs across the city. Genuine parts, neat work and friendly service.</p>
+        <p class="pill">30‑Day Workmanship Warranty</p>
+      </div>
+      <div>
+        <strong>Quick Links</strong>
+        <p><a href="#services">Services</a></p>
+        <p><a href="#how">How it works</a></p>
+        <p><a href="#contact">Contact</a></p>
+      </div>
+      <div>
+        <strong>Get Help</strong>
+        <p><a href="tel:+254728788764">Call Us</a></p>
+        <p><a target="_blank" href="https://wa.me/254728788764">WhatsApp</a></p>
+        <p><a href="nginaharriet0@gmail.com">Email</a></p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:12px;border-top:1px solid #1b2340;padding-top:12px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>© <span id="y">2025</span> John City Repairs. All rights reserved.</span>
+      <span>Made with HTML & CSS.</span>
+    </div>
+  </footer>
+
+  <!-- ====== Floating WhatsApp / Call Buttons ====== -->
+  <div class="fab">
+    <a class="btn btn-primary" target="_blank" href="https://wa.me/254728788764?text=Hi%20John%20City%2C%20please%20help%20with%20my%20appliance.">WhatsApp</a>
+    <a class="btn" style="background:#12b886;color:#fff" href="tel:+254728788764">Call Now</a>
+  </div>
+    <script>
+        // Auto-update year in footer
+        document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+    
+</body>
+</html>
